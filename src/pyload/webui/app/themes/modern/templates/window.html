@@ -27,7 +27,7 @@
           {% if extract_addon_enabled %}
           <div class="form-group">
             <label for="add_extraction_path">{{_('Extraction Path')}}</label>
-            <input id="add_extraction_path" class="form-control" name="add_extraction_path" type="text">
+            <input id="add_extraction_path" class="form-control" name="add_extraction_path" type="text" value="{{default_extraction_path}}">
             <p class="help-block">{{_('Custom extraction path (leave empty to use default)')}}</p>
           </div>
           {% endif %}

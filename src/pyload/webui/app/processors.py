@@ -33,10 +33,15 @@ def pre_processor():
             active_plugins = api.pyload.addon_manager.active_plugins()
             extract_addon_enabled = any(p.__name__ == "ExtractArchive" for p in active_plugins)
             if extract_addon_enabled:
-                # Get default download directory as extraction path
-                download_dir = api.pyload.config.get("general", "storage_folder")
-                if download_dir:
-                    default_extraction_path = str(download_dir)
+                # Get extraction destination from ExtractArchive addon config
+                extract_dest = api.pyload.config.get_plugin("ExtractArchive", "destination")
+                if extract_dest:
+                    default_extraction_path = str(extract_dest)
+                else:
+                    # Fallback to default download directory if no extraction path is set
+                    download_dir = api.pyload.config.get("general", "storage_folder")
+                    if download_dir:
+                        default_extraction_path = str(download_dir)
         except Exception as e:
             print(f"DEBUG: Error checking ExtractArchive addon: {e}")
             pass
