@@ -824,6 +824,7 @@ class Api:
                 sizedone=pack["sizedone"],
                 sizetotal=pack["sizetotal"],
                 linkstotal=pack["linkstotal"],
+                extraction_path=self.pyload.db.get_storage(f"package_{pack['id']}", "extraction_path") or "",
             )
             for pack in self.pyload.files.get_info_data(Destination.QUEUE).values()
         ]
@@ -878,6 +879,7 @@ class Api:
                 sizedone=pack["sizedone"],
                 sizetotal=pack["sizetotal"],
                 linkstotal=pack["linkstotal"],
+                extraction_path=self.pyload.db.get_storage(f"package_{pack['id']}", "extraction_path") or "",
             )
             for pack in self.pyload.files.get_info_data(Destination.COLLECTOR).values()
         ]

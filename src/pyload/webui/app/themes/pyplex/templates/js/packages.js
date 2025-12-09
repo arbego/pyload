@@ -125,6 +125,7 @@ class Package {
     this.name = $(this.ele).find('.name');
     this.folder = $(this.ele).find('.folder');
     this.password = $(this.ele).find('.password');
+    this.extraction_path = $(this.ele).find('.extraction_path');
 
     $(imgs[3]).click((e) => this.deletePackage(e));
     $(imgs[4]).click((e) => this.restartPackage(e));
