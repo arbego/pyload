@@ -117,7 +117,7 @@
   </div>
 </div>
 
-<div id="path_chooser" class="modal" role="dialog">
+<div id="path_chooser" class="modal" role="dialog" data-backdrop="false" style="z-index: 1060;">
   <div class="modal-dialog" style="width: 680px">
     <div class="modal-content">
       <div class="modal-header bg-info navbar-inverse text-center" id="chooser_title" style="padding: 5px">{{_('Select')}}</div>
@@ -131,7 +131,7 @@
             <label><input type="radio" name="path_type" id="path_type0" value="0" checked="" style="padding: 10px 10px;"/>{{_('relative')}}</label>
           </div>
         </div>
-        <iframe id="chooser_ifrm" src="#" width="650" height="420" frameborder="0" allowtransparency="true" scrolling="no"></iframe><br>
+        <iframe id="chooser_ifrm" src="about:blank" width="650" height="420" frameborder="0" allowtransparency="true" scrolling="no"></iframe><br>
         <p id="path_p" class="text-ellipsis noselect" style="height: 18px; padding-right: 6px; padding-left: 6px; font-size: 12px;" title=""></p>
         <div class="modal-footer">
           <button class="btn btn-success" id="chooser_confirm_button" style="float: right; margin-left: 5px;" type="submit">{{_('Select')}}</button>

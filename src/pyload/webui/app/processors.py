@@ -15,6 +15,7 @@ def pre_processor():
     plugins = False
 
     api = flask.current_app.config["PYLOAD_API"]
+    default_extraction_path = ""
 
     if user["is_authenticated"]:
         status = api.status_server()
@@ -26,6 +27,15 @@ def pre_processor():
             update = info["pyload"] == "True"
             plugins = info["plugins"] == "True"
 
+        # Get default download directory as extraction path
+        try:
+            download_dir = api.pyload.config.get("general", "storage_folder")
+            if download_dir:
+                default_extraction_path = str(download_dir)
+        except Exception as e:
+            print(f"DEBUG: Error getting download directory: {e}")
+            pass
+
     return {
         "user": user,
         "status": status,
@@ -34,6 +44,7 @@ def pre_processor():
         "url": flask.request.url,
         "update": update,
         "plugins": plugins,
+        "default_extraction_path": default_extraction_path,
     }
 
 
