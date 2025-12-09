@@ -16,6 +16,7 @@ def pre_processor():
 
     api = flask.current_app.config["PYLOAD_API"]
     default_extraction_path = ""
+    extract_addon_enabled = False
 
     if user["is_authenticated"]:
         status = api.status_server()
@@ -27,13 +28,17 @@ def pre_processor():
             update = info["pyload"] == "True"
             plugins = info["plugins"] == "True"
 
-        # Get default download directory as extraction path
+        # Check if ExtractArchive addon is enabled
         try:
-            download_dir = api.pyload.config.get("general", "storage_folder")
-            if download_dir:
-                default_extraction_path = str(download_dir)
+            active_plugins = api.pyload.addon_manager.active_plugins()
+            extract_addon_enabled = any(p.__name__ == "ExtractArchive" for p in active_plugins)
+            if extract_addon_enabled:
+                # Get default download directory as extraction path
+                download_dir = api.pyload.config.get("general", "storage_folder")
+                if download_dir:
+                    default_extraction_path = str(download_dir)
         except Exception as e:
-            print(f"DEBUG: Error getting download directory: {e}")
+            print(f"DEBUG: Error checking ExtractArchive addon: {e}")
             pass
 
     return {
@@ -45,6 +50,7 @@ def pre_processor():
         "update": update,
         "plugins": plugins,
         "default_extraction_path": default_extraction_path,
+        "extract_addon_enabled": extract_addon_enabled,
     }
 
 

@@ -24,11 +24,13 @@
             <input id="add_password" class="form-control" name="add_password" type="text">
             <p class="help-block">{{_('Type the package password')}}</p>
           </div>
+          {% if extract_addon_enabled %}
           <div class="form-group">
             <label for="add_extraction_path">{{_('Extraction Path')}}</label>
             <input id="add_extraction_path" class="form-control" name="add_extraction_path" type="text">
             <p class="help-block">{{_('Custom extraction path (leave empty to use default)')}}</p>
           </div>
+          {% endif %}
           <div class="form-group" style="white-space: nowrap; overflow: hidden;">
             <label for="add_file">{{_('Upload a container')}}</label>
             <p>
