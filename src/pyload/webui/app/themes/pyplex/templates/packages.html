@@ -97,6 +97,7 @@
                 <input class="form-control" name="pack_pws" id="pack_pws" type="text" />
                 <p class="help-block">{{_('The package password')}}</p>
             </div>
+            {% if extract_addon_enabled %}
             <div class="form-group">
                 <label for="pack_extraction_path">{{_('Extraction Path')}}</label>
                 <div class="input-group">
@@ -109,6 +110,7 @@
                 </div>
                 <p class="help-block">{{_('Custom extraction path (leave empty to use default)')}}</p>
             </div>
+            {% endif %}
           <button class="btn btn-success" type="submit" style="float: right">{{_('Submit')}}</button>
           <button class="btn btn-warning" id="pack_reset" data-dismiss="modal" style="margin-right: 5px; float: right" type="reset">{{_('Cancel')}}</button>
         </form>
