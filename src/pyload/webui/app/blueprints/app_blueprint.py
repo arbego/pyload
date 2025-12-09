@@ -281,16 +281,19 @@ def pathchooser():
     else:
         oldfile = ""
 
-    abs = False
+    # Check if absolute path is requested via query parameter
+    abs = flask.request.args.get('absolute', '0') == '1'
 
     if os.path.isdir(path):
-        if os.path.isabs(path):
+        if os.path.isabs(path) or abs:
             cwd = os.path.realpath(path)
             abs = True
         else:
             cwd = os.path.relpath(path)
     else:
         cwd = os.getcwd()
+        if abs:
+            cwd = os.path.realpath(cwd)
 
     cwd = os.path.normpath(os.path.realpath(cwd))
     parentdir = os.path.dirname(cwd)

@@ -99,13 +99,45 @@
             </div>
             <div class="form-group">
                 <label for="pack_extraction_path">{{_('Extraction Path')}}</label>
-                <input class="form-control" name="pack_extraction_path" id="pack_extraction_path" type="text" />
+                <div class="input-group">
+                  <input class="form-control" name="pack_extraction_path" id="pack_extraction_path" type="text" />
+                  <span class="input-group-btn">
+                    <button class='btn btn-form' name="browsebutton" type='button' title="{{_('Browse')}}" data-toggle="modal" data-target="#path_chooser" data-browsefor="folder" data-targetinput="#pack_extraction_path" onfocus="this.blur();">
+                      <span class='glyphicon glyphicon-folder-open' style='font-size: 11px;'></span>
+                    </button>
+                  </span>
+                </div>
                 <p class="help-block">{{_('Custom extraction path (leave empty to use default)')}}</p>
             </div>
           <button class="btn btn-primary" type="submit" style="float: right">{{_('Submit')}}</button>
           <button class="btn btn-warning" id="pack_reset" data-dismiss="modal" style="margin-right: 5px; float: right" type="reset">{{_('Cancel')}}</button>
         </form>
       </div>
+    </div>
+  </div>
+</div>
+
+<div id="path_chooser" class="modal" role="dialog">
+  <div class="modal-dialog" style="width: 680px">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-center" id="chooser_title" style="padding: 5px">{{_('Select')}}</div>
+      <div class="modal-body text-left" style="padding-top: 3px; padding-bottom: 3px;">
+        <div class="form-group" style="margin-bottom: 0; margin-left: 6px;">
+          <label for="path_type1">{{_('Path')}}: </label>
+          <div class="radio noselect" style="display: inline-block; margin-bottom: 0;">
+            <label><input type="radio" name="path_type" id="path_type1" value="1" checked="checked" style="padding: 10px 10px;"/>{{_('absolute')}}</label>
+          </div>
+          <div class="radio" style="display: inline-block;  margin-bottom: 0;">
+            <label><input type="radio" name="path_type" id="path_type0" value="0" checked="" style="padding: 10px 10px;"/>{{_('relative')}}</label>
+          </div>
+        </div>
+        <iframe id="chooser_ifrm" src="#" width="650" height="420" frameborder="0" allowtransparency="true" scrolling="no"></iframe><br>
+        <p id="path_p" class="text-ellipsis noselect" style="height: 18px; padding-right: 6px; padding-left: 6px; font-size: 12px;" title=""></p>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="chooser_confirm_button" style="float: right; margin-left: 5px;" type="submit">{{_('Select')}}</button>
+          <button class="btn btn-warning" data-dismiss="modal" style="float: right;" type="reset">{{_('Cancel')}}</button>
+        </div>
+    </div>
     </div>
   </div>
 </div>

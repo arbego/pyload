@@ -560,10 +560,66 @@ const loadJsonToContent = (a) => {
   } else {
     $cap_info.css('display', 'none');
   }
-  $("#time").text(a.download ? " {{_('on')}}" : " {{_('off')}}").css('background-color', a.download ? '#5cb85c' : "#d9534f");
-  $("#proxy").text(a.proxy ? " {{_('on')}}" : " {{_('off')}}").css('background-color', a.proxy ? "#5cb85c" : "#d9534f");
-  $("#reconnect").text(a.reconnect ? " {{_('on')}}" : " {{_('off')}}").css('background-color', a.reconnect ? "#5cb85c" : "#d9534f");
+  $("#time").text(message.download ? " {{_('on')}}" : " {{_('off')}}").css('background-color', message.download ? '#5cb85c' : "#d9534f");
+  $("#proxy").text(message.proxy ? " {{_('on')}}" : " {{_('off')}}").css('background-color', message.proxy ? "#5cb85c" : "#d9534f");
+  $("#reconnect").text(message.reconnect ? " {{_('on')}}" : " {{_('off')}}").css('background-color', message.reconnect ? "#5cb85c" : "#d9534f");
   return null;
 };
+
+// Path chooser modal handlers
+$(document).ready(() => {
+  $("#path_type0, #path_type1").click(function() {
+    const iframe = document.getElementById('chooser_ifrm').contentWindow;
+    const isAbsolute = $(this).val() === "1";
+    if (isAbsolute !== iframe.isabsolute) {
+      iframe.location.href = isAbsolute ? iframe.abspath : iframe.relpath;
+    }
+    return false;
+  });
+
+  $("#path_chooser").on("show.bs.modal", (e) => {
+    const chooserIfrm = $(e.currentTarget).find("#chooser_ifrm");
+    const browseFor = $(e.relatedTarget).data('browsefor');
+    const targetInput = $(e.relatedTarget).data('targetinput').replace("|", "\\|");
+
+    if (browseFor) {
+      chooserIfrm.height(Math.max($(window).height() - 200, 150));
+      const val = targetInput ? encodeURIComponent($(targetInput).val()) : "";
+      $(e.currentTarget).data('targetinput', targetInput);
+      if (browseFor === "file") {
+        $(e.currentTarget).find("#chooser_title").text("{{_('Select File')}}");
+        chooserIfrm.attr("src", `{{url_for('app.filechooser')}}?path=${val}&absolute=1`);
+      } else if (browseFor === "folder") {
+        $(e.currentTarget).find("#chooser_title").text("{{_('Select Folder')}}");
+        chooserIfrm.attr("src", `{{url_for('app.pathchooser')}}?path=${val}&absolute=1`);
+      }
+    }
+  });
+
+  $("#chooser_confirm_button").click((event) => {
+    const dialog = $("#path_chooser");
+    const targetInput = dialog.data('targetinput');
+    if (targetInput) {
+      $(targetInput).val(dialog.find("#path_p").text());
+    }
+    dialog.modal('hide');
+    event.preventDefault();
+  });
+});
+
+function pathchooserChanged(iframe) {
+  const path_p = $("#path_p");
+  path_p.text(iframe.cwd);
+  path_p.prop("title", iframe.cwd);
+  $("#chooser_confirm_button").prop("disabled", !iframe.submit);
+  $("#path_type0").prop("checked", !iframe.isabsolute);
+  $("#path_type1").prop("checked", iframe.isabsolute);
+}
+
+// Make pathchooserChanged accessible from iframe
+if (typeof SettingsUI === 'undefined') {
+  window.SettingsUI = function() {};
+  SettingsUI.prototype.pathchooserChanged = pathchooserChanged;
+}
 
 {% endautoescape %}
