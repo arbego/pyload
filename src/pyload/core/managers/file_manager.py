@@ -181,6 +181,13 @@ class FileManager:
                 pyfile.release()
 
         self.pyload.db.delete_package(p)
+
+        # Clean up extraction_path from storage table
+        try:
+            self.pyload.db.del_storage(f"package_{id}", "extraction_path")
+        except Exception:
+            pass  # Ignore if not exists
+
         self.pyload.event_manager.add_event(e)
         self.pyload.addon_manager.dispatch_event("package_deleted", id)
 
