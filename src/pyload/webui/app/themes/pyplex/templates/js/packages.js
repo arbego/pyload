@@ -419,6 +419,7 @@ class Package {
     $("#pack_name").val(this.name.text());
     $("#pack_folder").val(this.folder.text());
     $("#pack_pws").val(this.password.text());
+    $("#pack_extraction_path").val(this.extraction_path.text());
     $('#pack_box').modal('show');
   }
 
@@ -433,6 +434,7 @@ class Package {
     this.name.text($("#pack_name").val());
     this.folder.text($("#pack_folder").val());
     this.password.text($("#pack_pws").val());
+    this.extraction_path.text($("#pack_extraction_path").val());
     $('#pack_box').modal('hide');
   }
 }

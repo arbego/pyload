@@ -705,6 +705,9 @@ class Api:
         if not data:
             raise PackageDoesNotExists(package_id)
 
+        # Get extraction_path from storage table
+        extraction_path = self.pyload.db.get_storage(f"package_{package_id}", "extraction_path") or ""
+
         pdata = PackageData(
             pid=data["id"],
             name=data["name"],
@@ -713,6 +716,7 @@ class Api:
             password=data["password"],
             dest=data["queue"],
             order=data["order"],
+            extraction_path=extraction_path,
             links=[self._convert_py_file(x) for x in data["links"].values()],
         )
 
@@ -734,6 +738,9 @@ class Api:
         if not data:
             raise PackageDoesNotExists(package_id)
 
+        # Get extraction_path from storage table
+        extraction_path = self.pyload.db.get_storage(f"package_{package_id}", "extraction_path") or ""
+
         pdata = PackageData(
             pid=data["id"],
             name=data["name"],
@@ -742,6 +749,7 @@ class Api:
             password=data["password"],
             dest=data["queue"],
             order=data["order"],
+            extraction_path=extraction_path,
             fids=[int(x) for x in data["links"]],
         )
 

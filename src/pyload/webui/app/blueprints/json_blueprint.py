@@ -125,6 +125,7 @@ def add_package():
     queue = int(flask.request.form["add_dest"])
     links = [l.strip() for l in flask.request.form["add_links"].splitlines()]
     pw = flask.request.form.get("add_password", "").strip("\n\r")
+    extraction_path = flask.request.form.get("add_extraction_path", "").strip()
 
     try:
         file = flask.request.files["add_file"]
@@ -145,8 +146,12 @@ def add_package():
 
     urls = [url for url in links if url.strip()]
     pack = api.add_package(package_name, urls, queue)
-    if pw:
-        data = {"password": pw}
+    if pw or extraction_path:
+        data = {}
+        if pw:
+            data["password"] = pw
+        if extraction_path:
+            data["extraction_path"] = extraction_path
         api.set_package_data(pack, data)
 
     return jsonify(True)
@@ -179,6 +184,7 @@ def edit_package():
             "name": flask.request.form["pack_name"],
             "_folder": pack_folder,
             "password": flask.request.form["pack_pws"],
+            "extraction_path": flask.request.form.get("pack_extraction_path", ""),
         }
 
         api.set_package_data(pack_id, data)

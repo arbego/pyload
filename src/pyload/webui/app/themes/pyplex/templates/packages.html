@@ -61,6 +61,7 @@
           <div class="child_secrow col-xs-12" style="margin-bottom: 15px; margin-top: 5px;">
             <div class="col-xs-6">{{_('Folder:')}} <span class="folder">{{package.folder}}</span></div>
             <div class="col-xs-3">{{_('Password:')}} <span class="password">{{package.password}}</span></div>
+            <span class="extraction_path" style="display:none;">{{package.extraction_path}}</span>
           </div>
           <ul id="sort_children_{{package.pid}}" class="clear" style="list-style: none; padding-left: 0"></ul>
         </div>
@@ -95,6 +96,11 @@
                 <label for="pack_pws">{{_('Password')}}</label>
                 <input class="form-control" name="pack_pws" id="pack_pws" type="text" />
                 <p class="help-block">{{_('The package password')}}</p>
+            </div>
+            <div class="form-group">
+                <label for="pack_extraction_path">{{_('Extraction Path')}}</label>
+                <input class="form-control" name="pack_extraction_path" id="pack_extraction_path" type="text" />
+                <p class="help-block">{{_('Custom extraction path (leave empty to use default)')}}</p>
             </div>
           <button class="btn btn-success" type="submit" style="float: right">{{_('Submit')}}</button>
           <button class="btn btn-warning" id="pack_reset" data-dismiss="modal" style="margin-right: 5px; float: right" type="reset">{{_('Cancel')}}</button>

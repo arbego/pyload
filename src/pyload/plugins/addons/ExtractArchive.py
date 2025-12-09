@@ -240,9 +240,15 @@ class ExtractArchive(BaseAddon):
             )  #: Force trailing slash
 
             #: Determine output folder
-            extract_folder = os.path.join(
-                pack_dl_folder, destination, ""
-            )  #: Force trailing slash
+            #: Use per-package extraction path if set, otherwise use global destination
+            if pypack.extraction_path:
+                extract_folder = os.path.join(
+                    pypack.extraction_path, ""
+                )  #: Force trailing slash
+            else:
+                extract_folder = os.path.join(
+                    pack_dl_folder, destination, ""
+                )  #: Force trailing slash
 
             if subfolder:
                 extract_folder = os.path.join(

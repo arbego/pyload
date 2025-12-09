@@ -27,6 +27,24 @@ class PyPackage:
     def folder(self):
         return safepath(self._folder)
 
+    @property
+    def extraction_path(self):
+        """Get extraction path from storage table."""
+        value = self.m.pyload.db.get_storage(f"package_{self.id}", "extraction_path")
+        return value or ""
+
+    @extraction_path.setter
+    def extraction_path(self, value):
+        """Set extraction path in storage table."""
+        if value:
+            self.m.pyload.db.set_storage(f"package_{self.id}", "extraction_path", value)
+        else:
+            # Delete if empty to keep storage table clean
+            try:
+                self.m.pyload.db.del_storage(f"package_{self.id}", "extraction_path")
+            except Exception:
+                pass
+
     def to_dict(self):
         """
         Returns a dictionary representation of the data.
@@ -42,6 +60,7 @@ class PyPackage:
                 "password": self.password,
                 "queue": self.queue,
                 "order": self.order,
+                "extraction_path": self.extraction_path,
                 "links": {},
             }
         }

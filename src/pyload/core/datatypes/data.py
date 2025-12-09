@@ -104,6 +104,7 @@ class PackageData(BaseModel):
     password: str
     dest: int
     order: int
+    extraction_path: str = ""
     linksdone: Optional[int] = None
     sizedone: Optional[int] = Field(default=None, json_schema_extra=OPTIONAL_INT64_JSON_SCHEMA)
     sizetotal: Optional[int] = Field(default=None, json_schema_extra=OPTIONAL_INT64_JSON_SCHEMA)
