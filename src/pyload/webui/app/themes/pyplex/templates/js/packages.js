@@ -17,7 +17,35 @@ class PackageUI {
     }).draggable({ scroll: false }).append(
       '<div class="ui-resizable-handle ui-resizable-se ui-icon ui-icon-gripsmall-diagonal-se" style="cursor: default;"></div>'
     );
+    this.initPathChooser();
     this.parsePackages();
+  }
+
+  initPathChooser() {
+    // Path chooser for Edit Package modal
+    PathChooserHelper.init({
+      modalId: 'path_chooser',
+      iframeId: 'chooser_ifrm',
+      titleId: 'chooser_title',
+      pathDisplayId: 'path_p',
+      confirmButtonId: 'chooser_confirm_button',
+      pathType0Id: 'path_type0',
+      pathType1Id: 'path_type1',
+      filechooserUrl: "{{url_for('app.filechooser')}}",
+      pathchooserUrl: "{{url_for('app.pathchooser')}}",
+      selectFileText: "{{_('Select File')}}",
+      selectFolderText: "{{_('Select Folder')}}",
+      escapeTargetInput: false
+    });
+  }
+
+  pathchooserChanged(iframe) {
+    PathChooserHelper.updateDisplay(iframe, {
+      pathDisplayId: 'path_p',
+      confirmButtonId: 'chooser_confirm_button',
+      pathType0Id: 'path_type0',
+      pathType1Id: 'path_type1'
+    });
   }
 
   parsePackages() {
@@ -439,5 +467,15 @@ class Package {
     $('#pack_box').modal('hide');
   }
 }
+
+// Global callback for Edit Package path chooser (must be global for iframe access)
+window.editPackagePathchooserChanged = (iframe) => {
+  PathChooserHelper.updateDisplay(iframe, {
+    pathDisplayId: 'path_p',
+    confirmButtonId: 'chooser_confirm_button',
+    pathType0Id: 'path_type0',
+    pathType1Id: 'path_type1'
+  });
+};
 
 {% endautoescape %}

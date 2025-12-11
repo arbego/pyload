@@ -506,6 +506,24 @@ const getScrollBarHeight = () => {
 $(() => {
   uiHandler.initUI()
 
+  // Initialize path chooser for Add Package modal (window.html is included in base.html)
+  if ($('#add_path_chooser').length) {
+    PathChooserHelper.init({
+      modalId: 'add_path_chooser',
+      iframeId: 'add_chooser_ifrm',
+      titleId: 'add_chooser_title',
+      pathDisplayId: 'add_path_p',
+      confirmButtonId: 'add_chooser_confirm_button',
+      pathType0Id: 'add_path_type0',
+      pathType1Id: 'add_path_type1',
+      filechooserUrl: "{{url_for('app.filechooser')}}",
+      pathchooserUrl: "{{url_for('app.pathchooser')}}",
+      selectFileText: "{{_('Select File')}}",
+      selectFolderText: "{{_('Select Folder')}}",
+      escapeTargetInput: false
+    });
+  }
+
   if (thisScript.getAttribute('nopoll') !== "1") {
     $.ajax({
       method: "post",
@@ -564,6 +582,16 @@ const loadJsonToContent = (a) => {
   $("#proxy").text(a.proxy ? " {{_('on')}}" : " {{_('off')}}").css('background-color', a.proxy ? "#5cb85c" : "#d9534f");
   $("#reconnect").text(a.reconnect ? " {{_('on')}}" : " {{_('off')}}").css('background-color', a.reconnect ? "#5cb85c" : "#d9534f");
   return null;
+};
+
+// Callback for Add Package path chooser iframe updates (must be global for iframe access)
+window.addPackagePathchooserChanged = (iframe) => {
+  PathChooserHelper.updateDisplay(iframe, {
+    pathDisplayId: 'add_path_p',
+    confirmButtonId: 'add_chooser_confirm_button',
+    pathType0Id: 'add_path_type0',
+    pathType1Id: 'add_path_type1'
+  });
 };
 
 {% endautoescape %}

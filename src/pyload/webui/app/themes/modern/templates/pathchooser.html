@@ -46,8 +46,14 @@
     });
     function updateParent()
     {
-        if (window.top.SettingsUI !== undefined) {
-            window.top.SettingsUI.prototype.pathchooserChanged(this);
+        if (window.top.settingsPathchooserChanged !== undefined) {
+            window.top.settingsPathchooserChanged(this);
+        }
+        if (window.top.editPackagePathchooserChanged !== undefined) {
+            window.top.editPackagePathchooserChanged(this);
+        }
+        if (window.top.addPackagePathchooserChanged !== undefined) {
+            window.top.addPackagePathchooserChanged(this);
         }
     }
     function setInvalid() {

@@ -52,6 +52,33 @@
   {% if not name in url and right -%}class="right"{%- endif %}
 {%- endmacro %}
 
+{% macro path_chooser_modal(modal_id, iframe_id, title_id, path_p_id, confirm_btn_id, path_type0_id, path_type1_id) -%}
+<div id="{{modal_id}}" class="modal" role="dialog">
+  <div class="modal-dialog" style="width: 680px">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-center" id="{{title_id}}" style="padding: 5px">{{_('Select')}}</div>
+      <div class="modal-body text-left" style="padding-top: 3px; padding-bottom: 3px;">
+        <div class="form-group" style="margin-bottom: 0; margin-left: 6px;">
+          <label for="{{path_type1_id}}">{{_('Path')}}: </label>
+          <div class="radio noselect" style="display: inline-block; margin-bottom: 0;">
+            <label><input type="radio" name="{{modal_id}}_path_type" id="{{path_type1_id}}" value="1" checked="checked" style="padding: 10px 10px;"/>{{_('absolute')}}</label>
+          </div>
+          <div class="radio" style="display: inline-block;  margin-bottom: 0;">
+            <label><input type="radio" name="{{modal_id}}_path_type" id="{{path_type0_id}}" value="0" checked="" style="padding: 10px 10px;"/>{{_('relative')}}</label>
+          </div>
+        </div>
+        <iframe id="{{iframe_id}}" src="#" width="650" height="420" frameborder="0" allowtransparency="true" scrolling="no"></iframe><br>
+        <p id="{{path_p_id}}" class="text-ellipsis noselect" style="height: 18px; padding-right: 6px; padding-left: 6px; font-size: 12px;" title=""></p>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="{{confirm_btn_id}}" style="float: right; margin-left: 5px;" type="submit">{{_('Select')}}</button>
+          <button class="btn btn-warning" data-dismiss="modal" style="float: right;" type="reset">{{_('Cancel')}}</button>
+        </div>
+    </div>
+    </div>
+  </div>
+</div>
+{%- endmacro %}
+
 <nav id="sticky-nav" class="navbar navbar-default navbar-fixed-top hidden-xs hidden-sm" style="display: none; border-bottom: 1px solid rgba(0,0,0,.15); box-shadow: 0 1px 6px 0 rgba(32,33,36,0.28); min-height: 45px;">
   <ul  class="nav navbar-nav">
     <li ondragstart="return false;" {{selected('dashboard')}}>
@@ -245,6 +272,7 @@
 <script type="text/javascript" src="{{theme_static('vendor/jQuery/jQuery UI/jquery-ui.min.js')}}"></script>
 <script type="text/javascript" src="{{theme_static('vendor/mdtoast/js/mdtoast.min.js')}}"></script>
 <script type="text/javascript" src="{{theme_static('vendor/Bootstrap/js/bootstrap.min.js')}}"></script>
+<script type="text/javascript" src="{{url_for('static', filename='js/path-chooser-helper.js')}}"></script>
 <script type="text/javascript" src="{{theme_template('js/base.js')}}" nopoll="{{no_status_polling}}"></script>
 
 {% block footer %}
